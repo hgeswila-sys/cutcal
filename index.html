@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CutCal — Fat Loss Calculator</title>
+
+  <!-- Inter font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root{
+      --bg:#FAFAFA;
+      --primary:#16A34A;
+      --text:#111827;
+      --muted:#6B7280;
+      --border:#E5E7EB;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; background: var(--bg); color: var(--text); }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-50 border-b" style="border-color: var(--border); background: rgba(250,250,250,0.9); backdrop-filter: blur(8px);">
+    <div class="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="h-9 w-9 rounded-xl flex items-center justify-center text-white font-bold"
+             style="background: var(--primary);">C</div>
+        <div class="font-semibold text-lg">CutCal</div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm" style="color: var(--muted);">
+        <a class="hover:opacity-80" href="#calculator">Calculator</a>
+        <a class="hover:opacity-80" href="#how">How it works</a>
+        <a class="hover:opacity-80" href="#about">About</a>
+      </nav>
+
+      <button id="navCta"
+        class="rounded-xl px-4 py-2 text-sm font-semibold text-white shadow-sm hover:opacity-95"
+        style="background: var(--primary);">
+        Calculate Now
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="mx-auto max-w-6xl px-4 pt-14 pb-10">
+    <div class="grid lg:grid-cols-2 gap-10 items-center">
+      <div>
+        <p class="inline-flex items-center gap-2 text-sm font-semibold px-3 py-1 rounded-full border"
+           style="border-color: var(--border); color: var(--muted); background: white;">
+          <span class="h-2 w-2 rounded-full" style="background: var(--primary);"></span>
+          Simple. Clear. Sustainable fat loss.
+        </p>
+
+        <h1 class="mt-5 text-4xl md:text-5xl font-bold leading-tight">
+          Calculate Your Fat Loss Calories in <span style="color: var(--primary);">30 Seconds</span>
+        </h1>
+
+        <p class="mt-4 text-base md:text-lg" style="color: var(--muted);">
+          No confusion. No extreme diets. Just a daily calorie target you can actually follow —
+          plus a realistic estimate of weekly progress.
+        </p>
+
+        <div class="mt-6 flex flex-col sm:flex-row gap-3">
+          <a href="#calculator"
+             class="rounded-xl px-5 py-3 text-sm font-semibold text-white inline-flex justify-center hover:opacity-95"
+             style="background: var(--primary);">
+            Start Free Calculator
+          </a>
+          <a href="#how"
+             class="rounded-xl px-5 py-3 text-sm font-semibold border inline-flex justify-center hover:bg-white"
+             style="border-color: var(--border); color: var(--text); background: transparent;">
+            See How It Works
+          </a>
+        </div>
+
+        <div class="mt-6 grid grid-cols-3 gap-3 text-xs">
+          <div class="rounded-xl border p-3 bg-white" style="border-color: var(--border);">
+            <div class="font-semibold">Science-based</div>
+            <div style="color: var(--muted);">Mifflin-St Jeor</div>
+          </div>
+          <div class="rounded-xl border p-3 bg-white" style="border-color: var(--border);">
+            <div class="font-semibold">No signup</div>
+            <div style="color: var(--muted);">Instant results</div>
+          </div>
+          <div class="rounded-xl border p-3 bg-white" style="border-color: var(--border);">
+            <div class="font-semibold">Safe deficit</div>
+            <div style="color: var(--muted);">20% cut</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border bg-white p-6 shadow-sm" style="border-color: var(--border);">
+        <div class="text-sm font-semibold">What you’ll get</div>
+        <ul class="mt-3 space-y-2 text-sm" style="color: var(--muted);">
+          <li>• Maintenance calories (your baseline)</li>
+          <li>• Fat-loss target calories (20% deficit)</li>
+          <li>• Weekly fat-loss estimate (realistic)</li>
+          <li>• Clear explanation of what it means</li>
+        </ul>
+
+        <div class="mt-5 rounded-xl border p-4" style="border-color: var(--border); background: #F9FAFB;">
+          <div class="text-xs font-semibold" style="color: var(--muted);">Tip</div>
+          <div class="mt-1 text-sm">
+            Consistency beats perfection. Hit your target most days and keep protein high.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALCULATOR -->
+  <section id="calculator" class="mx-auto max-w-6xl px-4 pb-14">
+    <div class="rounded-2xl border bg-white p-6 md:p-8 shadow-sm" style="border-color: var(--border);">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-3">
+        <div>
+          <h2 class="text-2xl font-bold">Fat Loss Calculator</h2>
+          <p class="mt-1 text-sm" style="color: var(--muted);">
+            Enter your details to get a daily calorie target for fat loss.
+          </p>
+        </div>
+        <div id="errorBox" class="hidden text-sm px-4 py-3 rounded-xl border"
+             style="border-color: #FCA5A5; background: #FEF2F2; color: #991B1B;"></div>
+      </div>
+
+      <form id="calcForm" class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Gender -->
+        <div>
+          <label class="text-sm font-semibold">Gender</label>
+          <select id="gender" class="mt-2 w-full rounded-xl border px-3 py-2 bg-white"
+                  style="border-color: var(--border);">
+            <option value="">Select</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+          </select>
+        </div>
+
+        <!-- Age -->
+        <div>
+          <label class="text-sm font-semibold">Age (years)</label>
+          <input id="age" type="number" min="10" max="100" placeholder="e.g. 25"
+                 class="mt-2 w-full rounded-xl border px-3 py-2"
+                 style="border-color: var(--border);" />
+        </div>
+
+        <!-- Height -->
+        <div>
+          <label class="text-sm font-semibold">Height (cm)</label>
+          <input id="height" type="number" min="120" max="230" placeholder="e.g. 179"
+                 class="mt-2 w-full rounded-xl border px-3 py-2"
+                 style="border-color: var(--border);" />
+        </div>
+
+        <!-- Weight -->
+        <div>
+          <label class="text-sm font-semibold">Weight (kg)</label>
+          <input id="weight" type="number" min="30" max="300" step="0.1" placeholder="e.g. 90"
+                 class="mt-2 w-full rounded-xl border px-3 py-2"
+                 style="border-color: var(--border);" />
+        </div>
+
+        <!-- Activity -->
+        <div class="md:col-span-2">
+          <label class="text-sm font-semibold">Activity level</label>
+          <select id="activity" class="mt-2 w-full rounded-xl border px-3 py-2 bg-white"
+                  style="border-color: var(--border);">
+            <option value="">Select</option>
+            <option value="sedentary">Sedentary (little/no exercise)</option>
+            <option value="light">Light (1–3 days/week)</option>
+            <option value="moderate">Moderate (3–5 days/week)</option>
+            <option value="active">Active (6–7 days/week)</option>
+          </select>
+        </div>
+
+        <div class="md:col-span-2 flex flex-col sm:flex-row gap-3 mt-2">
+          <button type="submit"
+            class="rounded-xl px-5 py-3 text-sm font-semibold text-white hover:opacity-95"
+            style="background: var(--primary);">
+            Calculate My Fat Loss Calories
+          </button>
+          <button id="resetBtn" type="button"
+            class="rounded-xl px-5 py-3 text-sm font-semibold border hover:bg-white"
+            style="border-color: var(--border);">
+            Reset
+          </button>
+        </div>
+      </form>
+
+      <!-- RESULTS -->
+      <div id="results" class="hidden mt-8">
+        <div class="grid md:grid-cols-3 gap-4">
+          <div class="rounded-2xl border p-5 bg-white" style="border-color: var(--border);">
+            <div class="text-sm font-semibold">Maintenance Calories</div>
+            <div id="maintenanceOut" class="mt-2 text-3xl font-bold">—</div>
+            <div class="mt-1 text-sm" style="color: var(--muted);">kcal/day</div>
+          </div>
+
+          <div class="rounded-2xl border p-5 text-white" style="border-color: #16A34A; background: #16A34A;">
+            <div class="text-sm font-semibold">Fat Loss Target</div>
+            <div id="fatlossOut" class="mt-2 text-3xl font-bold">—</div>
+            <div class="mt-1 text-sm opacity-90">kcal/day (20% deficit)</div>
+          </div>
+
+          <div class="rounded-2xl border p-5 bg-white" style="border-color: var(--border);">
+            <div class="text-sm font-semibold">Estimated Fat Loss</div>
+            <div id="weeklyOut" class="mt-2 text-3xl font-bold">—</div>
+            <div class="mt-1 text-sm" style="color: var(--muted);">kg/week (approx.)</div>
+          </div>
+        </div>
+
+        <div class="mt-6 rounded-2xl border p-6 bg-white" style="border-color: var(--border);">
+          <h3 class="text-lg font-bold">What does this mean?</h3>
+          <p class="mt-2 text-sm leading-6" style="color: var(--muted);">
+            To lose fat, your body needs to consume fewer calories than it burns. This calculator estimates your
+            daily energy needs using the Mifflin-St Jeor formula, then applies a safe 20% deficit.
+          </p>
+          <p class="mt-2 text-sm leading-6" style="color: var(--muted);">
+            This is not starvation — it’s consistency. Track your weight weekly, adjust slowly, and prioritize
+            protein, vegetables, and daily movement.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how" class="mx-auto max-w-6xl px-4 pb-14">
+    <div class="rounded-2xl border bg-white p-6 md:p-8 shadow-sm" style="border-color: var(--border);">
+      <h2 class="text-2xl font-bold">How it works</h2>
+      <p class="mt-1 text-sm" style="color: var(--muted);">
+        Three simple steps to get a target you can follow daily.
+      </p>
+
+      <div class="mt-6 grid md:grid-cols-3 gap-4">
+        <div class="rounded-2xl border p-5" style="border-color: var(--border);">
+          <div class="text-sm font-semibold"><span style="color: var(--primary);">1.</span> Calculate your baseline</div>
+          <p class="mt-2 text-sm" style="color: var(--muted);">We estimate your maintenance calories (TDEE).</p>
+        </div>
+        <div class="rounded-2xl border p-5" style="border-color: var(--border);">
+          <div class="text-sm font-semibold"><span style="color: var(--primary);">2.</span> Apply a safe deficit</div>
+          <p class="mt-2 text-sm" style="color: var(--muted);">A 20% cut targets fat loss without extreme dieting.</p>
+        </div>
+        <div class="rounded-2xl border p-5" style="border-color: var(--border);">
+          <div class="text-sm font-semibold"><span style="color: var(--primary);">3.</span> Stay consistent</div>
+          <p class="mt-2 text-sm" style="color: var(--muted);">Hit the target most days, track weekly, adjust slowly.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="mx-auto max-w-6xl px-4 pb-14">
+    <div class="rounded-2xl border bg-white p-6 md:p-8 shadow-sm" style="border-color: var(--border);">
+      <h2 class="text-2xl font-bold">About CutCal</h2>
+      <p class="mt-2 text-sm leading-6" style="color: var(--muted);">
+        CutCal was created to simplify fat loss. No complicated macros. No fake promises.
+        Just clear numbers and realistic progress — so you can focus on consistency.
+      </p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t" style="border-color: var(--border);">
+    <div class="mx-auto max-w-6xl px-4 py-8 text-sm flex flex-col md:flex-row gap-2 md:items-center md:justify-between"
+         style="color: var(--muted);">
+      <div>© <span id="year"></span> CutCal. All rights reserved.</div>
+      <div class="flex gap-4">
+        <a class="hover:opacity-80" href="#">Privacy Policy</a>
+        <a class="hover:opacity-80" href="#">Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const activityMultipliers = {
+      sedentary: 1.2,
+      light: 1.375,
+      moderate: 1.55,
+      active: 1.725
+    };
+
+    function showError(msg){
+      const box = document.getElementById('errorBox');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+    }
+    function clearError(){
+      const box = document.getElementById('errorBox');
+      box.classList.add('hidden');
+      box.textContent = '';
+    }
+
+    function mifflinStJeor(gender, weightKg, heightCm, age){
+      if(gender === 'male'){
+        return (10 * weightKg) + (6.25 * heightCm) - (5 * age) + 5;
+      }
+      if(gender === 'female'){
+        return (10 * weightKg) + (6.25 * heightCm) - (5 * age) - 161;
+      }
+      return NaN;
+    }
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    document.getElementById('navCta').addEventListener('click', () => {
+      document.getElementById('calculator').scrollIntoView({behavior: 'smooth'});
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      clearError();
+      document.getElementById('calcForm').reset();
+      document.getElementById('results').classList.add('hidden');
+    });
+
+    document.getElementById('calcForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      clearError();
+
+      const gender = document.getElementById('gender').value;
+      const age = Number(document.getElementById('age').value);
+      const height = Number(document.getElementById('height').value);
+      const weight = Number(document.getElementById('weight').value);
+      const activity = document.getElementById('activity').value;
+
+      if(!gender) return showError('Please select your gender.');
+      if(!activity) return showError('Please select your activity level.');
+      if(!Number.isFinite(age) || age < 10 || age > 100) return showError('Please enter a valid age (10–100).');
+      if(!Number.isFinite(height) || height < 120 || height > 230) return showError('Please enter a valid height (120–230 cm).');
+      if(!Number.isFinite(weight) || weight < 30 || weight > 300) return showError('Please enter a valid weight (30–300 kg).');
+
+      const bmr = mifflinStJeor(gender, weight, height, age);
+      const tdee = bmr * activityMultipliers[activity];
+
+      // 20% deficit
+      const target = tdee * 0.8;
+
+      // weekly estimate: (deficit * 7) / 7700
+      const weeklyLoss = ((tdee - target) * 7) / 7700;
+
+      document.getElementById('maintenanceOut').textContent = Math.round(tdee);
+      document.getElementById('fatlossOut').textContent = Math.round(target);
+      document.getElementById('weeklyOut').textContent = Math.max(0, weeklyLoss).toFixed(1);
+
+      document.getElementById('results').classList.remove('hidden');
+      document.getElementById('results').scrollIntoView({behavior: 'smooth', block: 'start'});
+    });
+  </script>
+</body>
+</html>
